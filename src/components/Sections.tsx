@@ -39,7 +39,8 @@ export function HowItWorks() {
       <ol className="mt-8 grid gap-4 md:grid-cols-3">
         {steps.map((s, i) => (
           <li key={s.t} className="relative rounded-2xl border border-line bg-white p-6">
-            <span className="font-display absolute top-4 right-5 text-5xl font-extrabold text-[#efece6]">{i + 1}</span>
+            {/* Número decorativo: lo pinta el CSS (no es texto) para que no se lea «1 1» junto al número de la lista. */}
+            <span aria-hidden="true" data-paso={i + 1} className="font-display absolute top-4 right-5 text-5xl font-extrabold text-[#efece6] before:content-[attr(data-paso)]" />
             <span className="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent-dark">
               <s.icon size={22} />
             </span>

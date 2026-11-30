@@ -62,7 +62,7 @@ export default function Dropzone({ onFiles, multiple = true, compact = false, ti
           <span className="grid size-14 place-items-center rounded-2xl bg-ink text-white transition-transform group-hover:-translate-y-0.5">
             <IconUpload size={26} />
           </span>
-          <span className="font-display text-xl font-bold md:text-2xl">{title ?? 'Arrastra tus imágenes aquí'}</span>
+          <span className="font-display text-xl font-bold md:text-2xl">{title ?? 'Arrastra tus imágenes aquí'}</span>{' '}
           <span className="text-sm text-muted">
             {hint ?? (
               <>

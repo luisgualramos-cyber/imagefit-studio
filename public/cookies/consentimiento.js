@@ -5,9 +5,14 @@
  * Cómo encaja:
  *  1. En el <head>, ANTES de Google Analytics y AdSense, un pequeño <script> en línea fija el
  *     consentimiento por defecto (todo denegado) y aplica la elección guardada (clave CLAVE).
- *  2. Este archivo (cargado con «defer») muestra el aviso, guarda la elección y llama a
+ *  2. Rendimiento: el aviso (HTML + CSS) ya viene en el documento inicial, dentro de
+ *     <!-- aviso-cookies --> (antes de </body>) y <!-- aviso-cookies-css --> (en el <head>), y se pinta
+ *     con la página. Un script en línea del <head> pone la clase «ckc-pendiente» en <html> si aún no
+ *     hay elección guardada; sin esa clase el aviso está oculto. Así no se inyecta tarde con JS y no se
+ *     convierte en el elemento LCP. Si el HTML no lo trae, este archivo lo crea como antes.
+ *  3. Este archivo (cargado con «defer») activa los botones del aviso, guarda la elección y llama a
  *     gtag('consent','update', ...).
- *  3. Cualquier elemento con el atributo data-cookie-settings (o un enlace a #configurar-cookies)
+ *  4. Cualquier elemento con el atributo data-cookie-settings (o un enlace a #configurar-cookies)
  *     vuelve a abrir el panel de configuración.
  *
  * FUTURO: cuando se active la herramienta de consentimiento de Google (AdSense → «Privacidad y
@@ -80,7 +85,8 @@
     '.ckc,.ckc *{box-sizing:border-box}' +
     '.ckc{--ckc-ink:var(--color-ink,#14161a);--ckc-line:var(--color-line,#e3e3e3);--ckc-muted:var(--color-muted,var(--color-ink-2,#4a505a));--ckc-accent:var(--color-accent-dark,var(--color-accent-strong,#1f45d6));' +
     'font-family:var(--font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);color:var(--ckc-ink);font-size:14px;line-height:1.5;text-align:left}' +
-    '.ckc-banner{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;margin:0 auto;max-width:880px;background:#fff;border:1px solid var(--ckc-line);border-radius:14px;box-shadow:0 10px 40px -10px rgba(0,0,0,.35);padding:16px 18px;max-height:calc(100vh - 24px);overflow:auto}' +
+    '.ckc-banner{display:none;position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;margin:0 auto;max-width:880px;background:#fff;border:1px solid var(--ckc-line);border-radius:14px;box-shadow:0 10px 40px -10px rgba(0,0,0,.35);padding:14px 16px;max-height:calc(100vh - 24px);overflow:auto}' +
+    '.ckc-pendiente .ckc-banner{display:block}' +
     '.ckc-t{margin:0 0 4px;font-size:15px;font-weight:700}' +
     '.ckc p{margin:0}.ckc a{color:var(--ckc-accent);text-decoration:underline}' +
     '.ckc-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}' +
@@ -88,7 +94,7 @@
     '.ckc-b:hover{opacity:.88}.ckc-b:focus-visible,.ckc-sw input:focus-visible+span,.ckc-x:focus-visible{outline:3px solid var(--ckc-accent);outline-offset:2px}' +
     '.ckc-fondo{position:fixed;z-index:2147483001;inset:0;background:rgba(10,10,20,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px}' +
     '@media (min-width:640px){.ckc-fondo{align-items:center}}' +
-    '@media (max-width:480px){.ckc-banner{left:8px;right:8px;bottom:8px;padding:12px 14px;font-size:13.5px}.ckc-acc{gap:6px;margin-top:10px}.ckc-b{flex-basis:120px;min-height:42px;padding:8px 10px}}' +
+    '@media (max-width:480px){.ckc-banner{left:8px;right:8px;bottom:8px;padding:10px 12px;font-size:13px;line-height:1.45}.ckc-banner .ckc-acc{gap:6px;margin-top:8px;flex-wrap:nowrap}.ckc-banner .ckc-b{flex:1 1 0;min-width:0;min-height:40px;padding:6px 4px;font-size:13px}}' +
     '.ckc-panel{position:relative;background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:calc(100vh - 24px);overflow:auto;padding:20px;box-shadow:0 20px 60px -15px rgba(0,0,0,.45)}' +
     '.ckc-panel h2{margin:0 32px 6px 0;font-size:18px;font-weight:700}' +
     '.ckc-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:8px;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--ckc-ink)}' +
@@ -133,23 +139,29 @@
     )
   }
 
+  // Mismo texto que el aviso que viene en el HTML inicial (<!-- aviso-cookies -->): si cambias uno, cambia el otro.
   function mostrarBanner() {
     if (banner) return
     estilos()
-    banner = el(
-      '<section class="ckc ckc-banner" role="region" aria-label="Aviso de cookies">' +
-        '<p class="ckc-t">Usamos cookies</p>' +
-        '<p>Usamos cookies <strong>analíticas</strong> (Google Analytics) para medir las visitas y <strong>publicitarias</strong> (Google AdSense) para mostrar y medir anuncios. Solo se instalan si las aceptas, y puedes cambiar tu elección cuando quieras en «Configurar cookies», al pie de la página. ' +
-        '<a href="' + POLITICA + '">Política de cookies</a>.</p>' +
-        botones(false) +
-        '</section>',
-    )
+    document.documentElement.classList.add('ckc-pendiente')
+    banner = document.getElementById('ckc-banner')
+    if (!banner) {
+      banner = el(
+        '<section id="ckc-banner" class="ckc ckc-banner" role="region" aria-label="Aviso de cookies">' +
+          '<p><strong>Usamos cookies</strong> analíticas (Google Analytics) para medir visitas y publicitarias (Google AdSense) para mostrar anuncios, solo si las aceptas. Puedes cambiarlo cuando quieras en «Configurar cookies», al pie. ' +
+          '<a href="' + POLITICA + '">Política de cookies</a>.</p>' +
+          botones(false) +
+          '</section>',
+      )
+      document.body.appendChild(banner)
+    }
     banner.addEventListener('click', alPulsar)
-    document.body.appendChild(banner)
   }
 
   function cerrarBanner() {
-    if (banner) banner.remove()
+    document.documentElement.classList.remove('ckc-pendiente')
+    var b = banner || document.getElementById('ckc-banner')
+    if (b) b.remove()
     banner = null
   }
 
@@ -244,8 +256,9 @@
   window.cookieConsent = { abrir: abrirPanel, leer: leer }
 
   function iniciar() {
+    if (leer()) cerrarBanner() // ya eligió: fuera el aviso del HTML inicial
+    else mostrarBanner()
     if (location.hash === '#configurar-cookies') abrirPanel()
-    else if (!leer()) mostrarBanner()
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar)
   else iniciar()

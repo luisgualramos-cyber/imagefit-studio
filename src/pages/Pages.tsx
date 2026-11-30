@@ -31,7 +31,7 @@ export function Home() {
           <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-local/25 bg-local-soft px-4 py-3 text-sm text-ink sm:flex-row sm:items-center sm:gap-3">
             <span className="flex items-center gap-2 font-bold text-local">
               <IconShield size={18} /> Tus fotos nunca salen de tu dispositivo
-            </span>
+            </span>{' '}
             <span className="text-ink/80">
               A diferencia de la mayoría de webs de imágenes, aquí no se suben a ningún servidor: todo se hace en tu navegador.{' '}
               <Link to="/privacidad#como-comprobarlo" className="font-semibold text-local underline underline-offset-2">
