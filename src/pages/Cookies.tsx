@@ -1,22 +1,22 @@
 import { Link } from 'react-router'
 
 /** Política de cookies (LSSI art. 22.2 y Guía sobre el uso de cookies de la AEPD). */
-const UPDATED = '23 de noviembre de 2026'
+const UPDATED = '5 de diciembre de 2026'
 
 type Fila = { nombre: string; proveedor: string; finalidad: string; duracion: string; tipo: string }
 
 const NECESARIAS: Fila[] = [
   {
-    nombre: 'cookie-consent (almacenamiento local)',
-    proveedor: 'ImageFit Studio',
-    finalidad: 'Recordar si aceptas o rechazas cada tipo de cookie, y cuándo lo decidiste, para no volver a preguntarte en cada página.',
-    duracion: '12 meses',
-    tipo: 'Propia',
+    nombre: 'FCCDCF',
+    proveedor: 'Google (plataforma de consentimiento de Google)',
+    finalidad: 'Guardar tu elección sobre las cookies (la cadena de consentimiento del marco TCF de IAB Europe) para no volver a preguntarte en cada página. No sirve para publicidad ni para medir visitas.',
+    duracion: '13 meses',
+    tipo: 'Propia, gestionada por Google',
   },
   {
-    nombre: 'FCCDCF',
-    proveedor: 'Google (sistema de consentimiento que carga el código de AdSense)',
-    finalidad: 'Uso técnico: guarda el estado del sistema de gestión del consentimiento de Google. No sirve para publicidad ni para medir visitas.',
+    nombre: 'FCNEC',
+    proveedor: 'Google (plataforma de consentimiento de Google)',
+    finalidad: 'Uso técnico del aviso de consentimiento de Google (estado del aviso). No sirve para publicidad ni para medir visitas.',
     duracion: '13 meses',
     tipo: 'Propia, gestionada por Google',
   },
@@ -93,7 +93,7 @@ export function CookiePolicy() {
         <Tabla filas={ANALITICAS} />
         <h3>Publicidad (solo si las aceptas)</h3>
         <p>
-          Google AdSense instala unas u otras según los anuncios que se muestren; esta es la lista de las que usa habitualmente. Las tres primeras se guardan con el dominio de esta web y las demás con dominios de Google. Mientras no aceptes la publicidad, la web no pide anuncios a Google, así que no se instala ninguna de estas cookies (y no verás anuncios).
+          Google AdSense instala unas u otras según los anuncios que se muestren; esta es la lista de las que usa habitualmente. Las tres primeras se guardan con el dominio de esta web y las demás con dominios de Google. Si no das tu consentimiento, Google no usa cookies para personalizar los anuncios y solo puede mostrar anuncios no personalizados o limitados.
         </p>
         <Tabla filas={PUBLICIDAD} />
         <p>
@@ -106,10 +106,10 @@ export function CookiePolicy() {
 
         <h2 id="configurar">Cómo aceptar, rechazar o cambiar tu elección</h2>
         <p>
-          La primera vez que entras te mostramos un aviso con tres botones: «Aceptar todas», «Rechazar todas» y «Configurar», donde puedes elegir por tipo (las opcionales empiezan desactivadas). Puedes usar la web igual aunque no aceptes nada, y seguir navegando o desplazarte por la página no cuenta como aceptar.
+          La primera vez que entras te mostramos el aviso de consentimiento de Google, una plataforma de gestión del consentimiento certificada según el marco TCF de IAB Europe. Tiene tres opciones: «Consentir», «No consentir» y «Gestionar opciones», donde puedes elegir por finalidad y por proveedor. Puedes usar la web igual aunque no consientas nada, y seguir navegando o desplazarte por la página no cuenta como aceptar.
         </p>
         <p>
-          Puedes cambiar de opinión o retirar tu consentimiento cuando quieras desde el enlace «Configurar cookies» del pie de página o con este botón. Si retiras el permiso, borramos las cookies de Google Analytics y de AdSense guardadas con el dominio de esta web. Tu elección se guarda 12 meses; después te lo volvemos a preguntar.
+          Puedes cambiar de opinión o retirar tu consentimiento cuando quieras desde el enlace «Configurar cookies» del pie de página o con este botón, que vuelven a abrir ese aviso. Tu elección se guarda en la cookie FCCDCF; si la borras, te lo volvemos a preguntar.
         </p>
         <Configurar>Configurar cookies</Configurar>
 

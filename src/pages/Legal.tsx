@@ -13,7 +13,7 @@ export const OWNER = {
 
 const Mail = () => <a href={`mailto:${OWNER.email}`}>{OWNER.email}</a>
 
-const UPDATED = 'noviembre de 2026'
+const UPDATED = 'diciembre de 2026'
 
 export function AvisoLegal() {
   return (
@@ -203,11 +203,11 @@ export function Privacy() {
         </p>
         <h2>Publicidad (Google AdSense) y cookies</h2>
         <p>
-          Este sitio se financia con anuncios de Google AdSense. Google, como proveedor externo, utiliza cookies y tecnologías similares para mostrar anuncios, limitar su repetición, medir su rendimiento y, si lo aceptas, personalizarlos según tus visitas a este y otros sitios. La base legal es tu consentimiento, que te pedimos con nuestro aviso de cookies al entrar en la web. Hasta que no aceptes las cookies de publicidad, no se instalan.
+          Este sitio se financia con anuncios de Google AdSense. Google, como proveedor externo, utiliza cookies y tecnologías similares para mostrar anuncios, limitar su repetición, medir su rendimiento y, si lo aceptas, personalizarlos según tus visitas a este y otros sitios. La base legal es tu consentimiento, que te pedimos al entrar en la web con la plataforma de gestión del consentimiento de Google, certificada según el marco TCF de IAB Europe.
         </p>
         <ul>
-          <li>Puedes aceptar, rechazar o configurar las cookies en ese aviso y cambiar tu elección o retirar tu consentimiento en cualquier momento desde el enlace «Configurar cookies» del pie de página.</li>
-          <li>Si no aceptas las cookies de publicidad, la web no pide anuncios a Google y no se guarda ninguna cookie publicitaria en tu navegador.</li>
+          <li>Puedes consentir, no consentir o gestionar las opciones en ese aviso y cambiar tu elección o retirar tu consentimiento en cualquier momento desde el enlace «Configurar cookies» del pie de página.</li>
+          <li>Si no das tu consentimiento, Google no usa cookies para personalizar los anuncios y solo puede mostrar anuncios no personalizados o limitados.</li>
           <li>El detalle de cada cookie (nombre, proveedor, finalidad y duración) está en la <Link to="/politica-cookies">política de cookies</Link>.</li>
           <li>
             Más información sobre cómo usa Google los datos:{' '}
@@ -219,10 +219,10 @@ export function Privacy() {
           <>
             <h2>Analítica (Google Analytics)</h2>
             <p>
-              Usamos Google Analytics 4 para saber de forma agregada qué páginas se visitan y cómo se usa la web, con el fin de mejorarla. Solo se guardan cookies de análisis si las aceptas en el aviso de cookies; si no, Google Analytics funciona sin cookies y solo recibe señales anónimas sin identificadores. Google actúa como encargado del tratamiento y puede transferir datos a EE. UU. bajo el Marco de Privacidad de Datos UE-EE. UU. Más información en{' '}
+              Usamos Google Analytics 4 para saber de forma agregada qué páginas se visitan y cómo se usa la web, con el fin de mejorarla. Solo se guardan cookies de análisis si das tu consentimiento en el aviso de cookies; si no, Google Analytics funciona sin cookies y solo recibe señales anónimas sin identificadores. Google actúa como encargado del tratamiento y puede transferir datos a EE. UU. bajo el Marco de Privacidad de Datos UE-EE. UU. Más información en{' '}
               <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a>.
             </p>
-            <p>Aparte de las cookies de Google que aceptes, ImageFit Studio solo guarda en tu navegador tu elección sobre las cookies, para no preguntarte en cada página. Más detalles en la <Link to="/politica-cookies">política de cookies</Link>.</p>
+            <p>Aparte de las cookies de Google que aceptes, en tu navegador solo se guarda tu elección sobre las cookies (cookie FCCDCF de la plataforma de consentimiento de Google), para no preguntarte en cada página. Más detalles en la <Link to="/politica-cookies">política de cookies</Link>.</p>
           </>
         ) : (
           <p>Aparte de las cookies de Google que aceptes, ImageFit Studio solo guarda en tu navegador tu elección sobre las cookies. Más detalles en la <Link to="/politica-cookies">política de cookies</Link>.</p>

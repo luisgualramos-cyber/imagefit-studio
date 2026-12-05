@@ -113,7 +113,7 @@ function Footer() {
             <li><Link to="/privacidad" className="hover:text-white">Política de privacidad</Link></li>
             <li><Link to="/politica-cookies" className="hover:text-white">Política de cookies</Link></li>
             <li>
-              {/* Lo abre public/cookies/consentimiento.js (o, en el futuro, la herramienta de consentimiento de Google). */}
+              {/* Abre el panel de consentimiento de Google (manejador en el bloque consentimiento-cookies de scripts/prerender.mjs). */}
               <button type="button" data-cookie-settings className="cursor-pointer text-left hover:text-white">Configurar cookies</button>
             </li>
             <li><Link to="/aviso-legal" className="hover:text-white">Aviso legal</Link></li>
