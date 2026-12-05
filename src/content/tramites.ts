@@ -172,6 +172,61 @@ export const RELATED: Record<string, RelatedBlock> = {
       HUB,
     ],
   },
+  // Redes sociales, vídeo, correo y tiendas: herramientas que se usan juntas
+  '/redimensionar-foto-whatsapp': {
+    title: 'Herramientas relacionadas',
+    links: [
+      { to: '/imagenes-para-redes-sociales', label: 'Imágenes para redes sociales', why: 'La misma foto al tamaño exacto de Instagram, TikTok, Facebook, X o LinkedIn.' },
+      { to: '/miniatura-youtube', label: 'Miniatura de YouTube', why: 'Si además subes vídeos: 1280 × 720 px y menos de 2 MB.' },
+      { to: '/recortar-imagen', label: 'Recortar una imagen', why: 'Para elegir tú el encuadre exacto antes de ponerla de perfil.' },
+      { to: '/convertir-heic-a-jpg', label: 'Convertir HEIC a JPG', why: 'Si la foto es de un iPhone y otra aplicación no la abre.' },
+    ],
+  },
+  '/miniatura-youtube': {
+    title: 'Herramientas relacionadas',
+    links: [
+      { to: '/convertir-png-a-jpg', label: 'Convertir PNG a JPG', why: 'Las capturas de vídeo en PNG pesan mucho: en JPG bajan del límite fácilmente.' },
+      { to: '/ampliar-imagen', label: 'Ampliar el fondo de una imagen', why: 'Para pasar una foto cuadrada o vertical a 16:9 sin bandas negras.' },
+      { to: '/imagenes-para-redes-sociales', label: 'Imágenes para redes sociales', why: 'Para anunciar el vídeo en Instagram, TikTok o X con su tamaño exacto.' },
+      { to: '/comprimir-imagenes', label: 'Comprimir imágenes', why: 'Para elegir tú la calidad o un peso máximo en KB.' },
+    ],
+  },
+  '/reducir-fotos-para-email': {
+    title: 'Herramientas relacionadas',
+    links: [
+      { to: '/comprimir-imagenes', label: 'Comprimir imágenes', why: 'Para elegir la calidad a mano o fijar otro peso máximo.' },
+      { to: '/convertir-heic-a-jpg', label: 'Convertir HEIC a JPG', why: 'Si las fotos son de un iPhone y quien las recibe no puede abrirlas.' },
+      { to: '/redimensionar-imagenes', label: 'Redimensionar imágenes', why: 'Para dejarlas en unas medidas concretas en píxeles.' },
+      { to: '/comprimir-foto-a-100kb', label: 'Comprimir una foto a 100 KB', why: 'Si es para un formulario con un límite de peso.' },
+    ],
+  },
+  '/imagenes-para-redes-sociales': {
+    title: 'Herramientas relacionadas',
+    links: [
+      { to: '/redimensionar-foto-whatsapp', label: 'Foto de perfil de WhatsApp', why: 'Para que la cara no se corte en el círculo del perfil.' },
+      { to: '/miniatura-youtube', label: 'Miniatura de YouTube', why: '1280 × 720 px y por debajo del límite de 2 MB.' },
+      { to: '/ampliar-imagen', label: 'Ampliar el fondo de una imagen', why: 'Para cambiar de cuadrada a horizontal o vertical sin recortar.' },
+      { to: '/recortar-imagen', label: 'Recortar una imagen', why: 'Si prefieres elegir el encuadre a mano.' },
+    ],
+  },
+  '/fotos-para-tienda-online': {
+    title: 'Herramientas y guías relacionadas',
+    links: [
+      { to: '/optimizar-imagenes-para-web', label: 'Optimizar imágenes para la web', why: 'Medidas, formato y peso para que el catálogo cargue rápido.' },
+      { to: '/comprimir-imagenes', label: 'Comprimir imágenes', why: 'Para reducir aún más el peso de las fotos del catálogo.' },
+      { to: '/convertir-imagenes', label: 'Convertir formatos', why: 'Si tu tienda pide JPG, PNG o WEBP.' },
+      { to: '/guia-formatos-de-imagen', label: 'Guía de formatos de imagen', why: 'Cuándo usar JPG, PNG o WEBP en fotos de producto.' },
+    ],
+  },
+  '/ampliar-imagen': {
+    title: 'Herramientas relacionadas',
+    links: [
+      { to: '/imagenes-para-redes-sociales', label: 'Imágenes para redes sociales', why: 'Para dejar la imagen ampliada al tamaño exacto de cada red.' },
+      { to: '/miniatura-youtube', label: 'Miniatura de YouTube', why: 'Una foto vertical ampliada a 16:9 sirve de miniatura.' },
+      { to: '/redimensionar-foto-whatsapp', label: 'Foto de perfil de WhatsApp', why: 'Si lo que necesitas es una foto cuadrada para el perfil.' },
+      { to: '/recortar-imagen', label: 'Recortar una imagen', why: 'Lo contrario de ampliar: quitar lo que sobra en lugar de añadir fondo.' },
+    ],
+  },
 }
 
 export const TRAMITES: Tramite[] = [
